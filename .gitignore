@@ -30,3 +30,6 @@ htmlcov/
 
 # Static files generated during deployment
 staticfiles/
+
+# Local database backups
+backups/

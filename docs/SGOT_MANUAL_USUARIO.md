@@ -1,8 +1,8 @@
-# Manual de Usuario SGOT
+# Manual de Usuario AIDA
 
-Este manual explica cómo usar SGOT en el día a día. Está escrito para el personal de la empresa.
+Este manual explica cómo usar AIDA — Gestión de órdenes de trabajo en el día a día. Está escrito para el personal de la empresa.
 
-SGOT es el sistema interno de órdenes de trabajo. La pantalla de ingreso muestra la marca Centinela de Occidente Ltda.
+AIDA es el sistema interno de órdenes de trabajo. La pantalla de ingreso muestra la marca Centinela de Occidente Ltda.
 
 [CAPTURA: Login]
 
@@ -10,7 +10,7 @@ SGOT es el sistema interno de órdenes de trabajo. La pantalla de ingreso muestr
 
 ## Introducción
 
-SGOT sirve para seguir una orden de trabajo desde que almacén la registra hasta que queda completada.
+AIDA sirve para seguir una orden de trabajo desde que almacén la registra hasta que queda completada.
 
 Ahí se consulta:
 
@@ -21,9 +21,9 @@ Ahí se consulta:
 - qué salió de almacén, qué se devolvió y qué se utilizó;
 - quién hizo cada cambio importante.
 
-SGOT no reemplaza la orden física, la factura ni el inventario del sistema contable. El número de la orden y el número de la salida se escriben tal como vienen en el documento. El sistema no los inventa.
+AIDA no reemplaza la orden física, la factura ni el inventario del sistema contable. El número de la orden y el número de la salida se escriben tal como vienen en el documento. El sistema no los inventa.
 
-Los técnicos no entran a SGOT. Están registrados para asignarlos, pero no tienen usuario ni contraseña.
+Los técnicos no entran a AIDA. Están registrados para asignarlos, pero no tienen usuario ni contraseña.
 
 ---
 
@@ -128,7 +128,7 @@ Un técnico inactivo no aparece para programar una orden ni para una salida nuev
 
 Jefe Técnica y Gerencia consultan el listado. No lo modifican.
 
-El técnico no recibe clave de SGOT.
+El técnico no recibe clave de AIDA.
 
 [CAPTURA: Ficha de técnico]
 
@@ -376,7 +376,7 @@ Puede buscar por usuario, nombre, apellido o correo, y filtrar por rol y por act
 4. Escriba la **contraseña inicial** y confírmela.
 5. Guarde.
 
-Entregue esa contraseña a la persona por un medio seguro. SGOT no la envía por correo.
+Entregue esa contraseña a la persona por un medio seguro. AIDA no la envía por correo.
 
 La contraseña no puede ser muy corta, solo números, demasiado común ni muy parecida al nombre o al usuario. El mínimo que aplica el sistema es de 8 caracteres, además de esas reglas.
 
@@ -432,7 +432,7 @@ Programar corresponde a **Jefe Técnica**. Además, la orden tiene que estar en 
 
 ### ¿Por qué no veo todas las órdenes?
 
-Si su rol es Comercial, SGOT muestra solo las órdenes en las que usted es el comercial. Si busca una orden de otro asesor, no aparecerá y tampoco podrá abrirla por el número.
+Si su rol es Comercial, AIDA muestra solo las órdenes en las que usted es el comercial. Si busca una orden de otro asesor, no aparecerá y tampoco podrá abrirla por el número.
 
 ### ¿Qué pasa si un usuario deja la empresa?
 
@@ -454,7 +454,7 @@ Sí, al crear la salida, como material adicional. La lista original de la orden 
 
 La pantalla de trabajo no ofrece borrar órdenes, clientes, productos, técnicos ni tipos de trabajo. Los catálogos se desactivan cuando dejan de usarse. La orden completada permanece como constancia.
 
-### ¿El técnico puede consultar su programación en SGOT?
+### ¿El técnico puede consultar su programación en AIDA?
 
 No. Quien consulta y asigna es el personal con usuario. El técnico es un dato de la orden.
 

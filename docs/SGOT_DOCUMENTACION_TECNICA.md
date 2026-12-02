@@ -1,6 +1,6 @@
-# SGOT
+# AIDA
 
-Documentación técnica de la versión 1.
+Documentación técnica de la versión 1. El nombre comercial de la aplicación es **AIDA — Gestión de órdenes de trabajo**. El repositorio y los identificadores técnicos del proyecto Django siguen llamándose SGOT (`static/css/sgot.css`, clases CSS `sgot-*`, `POSTGRES_DB=sgot`, aplicaciones `apps.workorders`, `apps.warehouse`, etc.).
 
 Estado del sistema:
 
@@ -18,13 +18,13 @@ Fecha de esta documentación: octubre de 2026.
 
 ### Propósito
 
-SGOT es una aplicación web interna para registrar y seguir órdenes de trabajo de una empresa de seguridad electrónica. Centraliza el recorrido operativo de una orden física ya existente: recepción, estado de equipos, programación del técnico, salida de almacén, instalación, devoluciones, conciliación y cierre.
+AIDA es una aplicación web interna para registrar y seguir órdenes de trabajo de una empresa de seguridad electrónica. Centraliza el recorrido operativo de una orden física ya existente: recepción, estado de equipos, programación del técnico, salida de almacén, instalación, devoluciones, conciliación y cierre.
 
-SGOT complementa los documentos físicos y los sistemas que la empresa ya usa para inventario y facturación. No los reemplaza.
+AIDA complementa los documentos físicos y los sistemas que la empresa ya usa para inventario y facturación. No los reemplaza.
 
 ### Problema que resuelve
 
-El seguimiento de una orden cruza comercial, almacén y área técnica. Sin un registro común, el estado, el técnico, la fecha, los materiales entregados y las devoluciones quedan dispersos. SGOT guarda ese recorrido en una sola orden, con el usuario y el momento de cada evento relevante.
+El seguimiento de una orden cruza comercial, almacén y área técnica. Sin un registro común, el estado, el técnico, la fecha, los materiales entregados y las devoluciones quedan dispersos. AIDA guarda ese recorrido en una sola orden, con el usuario y el momento de cada evento relevante.
 
 ### Alcance de V1
 
@@ -83,7 +83,7 @@ No están en el proyecto: Gunicorn, uWSGI, WhiteNoise, Nginx, Celery, Redis, Rea
 
 ## 3. Arquitectura
 
-SGOT es un monolito modular de Django. Cada dominio vive en una aplicación y las operaciones de orden y de almacén pasan por servicios. Las vistas autentican, comprueban permisos, validan formularios y delegan.
+AIDA es un monolito modular de Django. Cada dominio vive en una aplicación y las operaciones de orden y de almacén pasan por servicios. Las vistas autentican, comprueban permisos, validan formularios y delegan.
 
 Aplicaciones instaladas, además de las contribuciones de Django (`admin`, `auth`, `contenttypes`, `sessions`, `messages`, `staticfiles`):
 
@@ -367,7 +367,7 @@ Los valores guardados siguen siendo los códigos internos (`RECEIVED`, `PENDING_
 
 ## 8. Gestión de almacén
 
-No hay inventario. SGOT registra la salida asociada a la orden, no el saldo del producto.
+No hay inventario. AIDA registra la salida asociada a la orden, no el saldo del producto.
 
 ### Creación
 

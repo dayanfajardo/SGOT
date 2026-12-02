@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{% block title %}SGOT{% endblock %}</title>
+    <title>{% block title %}AIDA{% endblock %}</title>
     <script>
         (function () {
             var key = "sgot-theme";
@@ -30,7 +30,7 @@
 <body>
     <div class="sgot-app">
         <aside class="sgot-sidebar">
-            <div class="sgot-brand">SGOT</div>
+            <div class="sgot-brand">AIDA</div>
             <nav class="sgot-nav" aria-label="Principal">
                 <a class="sgot-nav-item{% if request.resolver_match.url_name == 'dashboard' %} is-active{% endif %}" href="{% url 'workorders:dashboard' %}">Dashboard</a>
                 <a class="sgot-nav-item{% if request.resolver_match.url_name == 'workorder_list' %} is-active{% endif %}" href="{% url 'workorders:workorder_list' %}">Órdenes de trabajo</a>

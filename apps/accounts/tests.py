@@ -1548,7 +1548,7 @@ class LoginViewTests(TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertTemplateUsed(response, "accounts/login.html")
-        self.assertContains(response, "SGOT")
+        self.assertContains(response, "AIDA")
         self.assertContains(response, "Iniciar sesión")
 
     def test_invalid_credentials_show_spanish_error(self):

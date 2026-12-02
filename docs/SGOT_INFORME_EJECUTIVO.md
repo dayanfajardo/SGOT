@@ -1,4 +1,4 @@
-# Informe Ejecutivo — Sistema SGOT
+# Informe Ejecutivo — Sistema AIDA
 
 Documento de presentación de la versión 1 para la propietaria y la gerencia.
 
@@ -16,9 +16,9 @@ Octubre de 2026.
 
 ## 1. Resumen ejecutivo
 
-SGOT es el sistema interno de órdenes de trabajo de la empresa. Permite registrar la orden que ya existe en papel y seguirla en un solo lugar: cliente, comercial, equipos, estado, técnico, fecha, salida de almacén, devoluciones, conciliación y cierre.
+AIDA — Gestión de órdenes de trabajo es el sistema interno de órdenes de trabajo de la empresa. Permite registrar la orden que ya existe en papel y seguirla en un solo lugar: cliente, comercial, equipos, estado, técnico, fecha, salida de almacén, devoluciones, conciliación y cierre.
 
-El problema que atiende es operativo. Comercial, almacén y el área técnica necesitan ver la misma orden y dejar constancia de quién avanzó cada paso. SGOT no sustituye la facturación ni el inventario contable. Los complementa.
+El problema que atiende es operativo. Comercial, almacén y el área técnica necesitan ver la misma orden y dejar constancia de quién avanzó cada paso. AIDA no sustituye la facturación ni el inventario contable. Los complementa.
 
 La versión 1 está lista como aplicación. El paso siguiente es el despliegue en la infraestructura de la empresa.
 
@@ -41,7 +41,7 @@ Este informe no incluye cifras de pérdida, tiempos ni costos. Esas mediciones n
 
 ## 3. Solución desarrollada
 
-SGOT es una plataforma web interna. El personal entra con usuario y contraseña. Según su rol, registra o solo consulta.
+AIDA es una plataforma web interna. El personal entra con usuario y contraseña. Según su rol, registra o solo consulta.
 
 Cada orden conserva:
 
@@ -214,6 +214,6 @@ Cualquiera de las tres requiere un valor y unas condiciones escritas por las par
 
 ## 11. Conclusión
 
-SGOT ya es un activo digital interno de la empresa: el flujo de la orden de trabajo quedó registrado, con responsables, estados y constancia de almacén. Es también una base concreta para evolucionar, cuando la empresa lo decida, hacia una lectura de gestión más amplia.
+AIDA ya es un activo digital interno de la empresa: el flujo de la orden de trabajo quedó registrado, con responsables, estados y constancia de almacén. Es también una base concreta para evolucionar, cuando la empresa lo decida, hacia una lectura de gestión más amplia.
 
 El paso inmediato no es agregar funciones. Es desplegarlo con acceso seguro, cuentas reales y copias de la información, y acompañar a cada área en su parte del recorrido.

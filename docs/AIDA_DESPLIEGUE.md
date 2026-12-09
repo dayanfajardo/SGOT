@@ -153,7 +153,7 @@ Quedan tres servicios:
 
 - `db`: PostgreSQL 16, solo en la red interna, sin puerto publicado en el host.
 - `web`: Gunicorn en el puerto 8000, solo en esa misma red.
-- `proxy`: Nginx está en la red interna para hablar con Gunicorn y publica el puerto 80 hacia el host. Reenvía la aplicación a `web:8000`.
+- `proxy`: Nginx publica los puertos 80 y 443 hacia el host y reenvía la aplicación a `web:8000`.
 
 `web` espera a que PostgreSQL pase el healthcheck. Los logs de cada contenedor rotan a 10 MB, con 5 archivos.
 
@@ -171,24 +171,40 @@ curl -I http://127.0.0.1/static/img/logo-centinela.png
 
 En el navegador: login, una pantalla autenticada y el logo. Crea los usuarios reales y los datos maestros desde la interfaz. No importes la base local.
 
-## 15. HTTPS final
+## 15. HTTPS (Let's Encrypt)
 
-**Pendiente de dominio, IP y del sitio donde se emitirá el certificado.**
+Requisitos: registro **A** del subdominio hacia la IP de la VM, firewall **IN ACCEPT TCP 443** (y 80 para el desafío ACME).
 
-Cuando el DNS apunte a la VM:
+1. Publica el puerto 443 y monta `certbot` en `docker-compose.prod.yml` (ya incluido en el repositorio).
+2. Con la pila en marcha y `deploy/nginx/default.conf` en modo HTTP (incluye `/.well-known/acme-challenge/`):
 
-1. Instala el certificado en Nginx y escucha también en 443. El archivo `deploy/nginx/default.conf` hoy solo tiene HTTP.
-2. En `.env` de la VM:
+```bash
+mkdir -p certbot/www certbot/conf
+AIDA_CERT_EMAIL=tu@correo.com bash scripts/obtain-letsencrypt-cert.sh
+chmod 755 certbot/conf/live certbot/conf/archive
+chmod 644 certbot/conf/archive/<dominio>/*.pem
+bash scripts/enable-https.sh
+docker compose -f docker-compose.prod.yml up -d proxy
+```
+
+3. En `.env`:
+
    - `DJANGO_ALLOWED_HOSTS` con el hostname.
    - `DJANGO_CSRF_TRUSTED_ORIGINS=https://<hostname>`.
    - `DJANGO_SECURE_SSL_REDIRECT=True`.
    - `DJANGO_SESSION_COOKIE_SECURE=True`.
    - `DJANGO_CSRF_COOKIE_SECURE=True`.
    - `DJANGO_USE_PROXY_SSL_HEADER=True`.
-3. Reinicia `web` para que tome el entorno: `docker compose -f docker-compose.prod.yml up -d`.
-4. Comprueba el login por HTTPS antes de plantear HSTS. HSTS no está activado y no debe activarse en el primer día.
 
-Nginx ya envía `X-Forwarded-Proto`. Django solo lo usa si `DJANGO_USE_PROXY_SSL_HEADER=True`. El puerto 8000 no se publica, así que ese encabezado no se puede falsificar desde fuera.
+4. `docker compose -f docker-compose.prod.yml up -d --force-recreate web`
+
+5. Cron de renovación (ejemplo):
+
+```text
+15 4,16 * * * docker run --rm -v /opt/aida/certbot/www:/var/www/certbot -v /opt/aida/certbot/conf:/etc/letsencrypt certbot/certbot renew --quiet && docker compose -f /opt/aida/docker-compose.prod.yml exec -T proxy nginx -s reload
+```
+
+Comprueba el login por HTTPS antes de plantear HSTS. HSTS no está activado por defecto.
 
 ## 16. Backup
 

@@ -33,3 +33,6 @@ staticfiles/
 
 # Local database backups
 backups/
+
+# Let's Encrypt (certificates live on the server)
+certbot/

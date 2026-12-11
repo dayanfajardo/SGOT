@@ -1,0 +1,39 @@
+{% if page_obj.paginator.count %}
+<div class="sgot-pagination">
+    <p class="sgot-pagination-meta">
+        Mostrando {{ page_obj.start_index }}–{{ page_obj.end_index }} de {{ page_obj.paginator.count }} {{ page_item_label }}
+        <span>Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}</span>
+    </p>
+    {% if page_obj.paginator.num_pages > 1 %}
+    <nav aria-label="Paginación">
+        <ul class="sgot-pagination-nav">
+            <li>
+                {% if page_obj.has_previous %}
+                <a class="sgot-page-link" href="{% querystring page=page_obj.previous_page_number %}" rel="prev">Anterior</a>
+                {% else %}
+                <button type="button" class="sgot-page-link" disabled>Anterior</button>
+                {% endif %}
+            </li>
+            {% for item in elided_page_range %}
+            <li>
+                {% if item.is_ellipsis %}
+                <span class="sgot-page-ellipsis" aria-hidden="true">…</span>
+                {% elif item.number == page_obj.number %}
+                <span class="sgot-page-link is-current" aria-current="page">{{ item.number }}</span>
+                {% else %}
+                <a class="sgot-page-link" href="{% querystring page=item.number %}">{{ item.number }}</a>
+                {% endif %}
+            </li>
+            {% endfor %}
+            <li>
+                {% if page_obj.has_next %}
+                <a class="sgot-page-link" href="{% querystring page=page_obj.next_page_number %}" rel="next">Siguiente</a>
+                {% else %}
+                <button type="button" class="sgot-page-link" disabled>Siguiente</button>
+                {% endif %}
+            </li>
+        </ul>
+    </nav>
+    {% endif %}
+</div>
+{% endif %}

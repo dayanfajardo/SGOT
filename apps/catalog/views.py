@@ -13,6 +13,7 @@ from apps.catalog.forms import (
     WorkTypeForm,
 )
 from apps.catalog.models import Product, Technician, WorkType
+from apps.common.pagination import paginate_queryset
 
 
 @login_required
@@ -231,11 +232,16 @@ def product_list(request):
         elif active == "0":
             products = products.filter(active=False)
 
+    page_obj, elided_page_range = paginate_queryset(request, products)
+
     return render(
         request,
         "catalog/product_list.html",
         {
-            "products": products,
+            "products": page_obj,
+            "page_obj": page_obj,
+            "elided_page_range": elided_page_range,
+            "page_item_label": "productos",
             "filter_form": filter_form,
             "has_products": has_products,
         },

@@ -10,6 +10,7 @@ from django.utils import timezone
 from django.views.decorators.http import require_POST
 
 from apps.accounts.constants import COMMERCIAL_GROUP
+from apps.common.pagination import paginate_queryset
 from apps.workorders.forms import (
     WorkOrderCreateForm,
     WorkOrderFilterForm,
@@ -346,11 +347,16 @@ def work_order_list(request):
         if scheduled_date:
             work_orders = work_orders.filter(scheduled_date=scheduled_date)
 
+    page_obj, elided_page_range = paginate_queryset(request, work_orders)
+
     return render(
         request,
         "workorders/workorder_list.html",
         {
-            "work_orders": work_orders,
+            "work_orders": page_obj,
+            "page_obj": page_obj,
+            "elided_page_range": elided_page_range,
+            "page_item_label": "órdenes",
             "filter_form": filter_form,
             "has_work_orders": has_work_orders,
         },

@@ -3,6 +3,7 @@ from django.core.exceptions import PermissionDenied
 from django.db.models import Q
 from django.shortcuts import get_object_or_404, redirect, render
 
+from apps.common.pagination import paginate_queryset
 from apps.customers.forms import CustomerFilterForm, CustomerForm
 from apps.customers.models import Customer
 
@@ -30,11 +31,16 @@ def customer_list(request):
         if code_system:
             customers = customers.filter(code_system=code_system)
 
+    page_obj, elided_page_range = paginate_queryset(request, customers)
+
     return render(
         request,
         "customers/customer_list.html",
         {
-            "customers": customers,
+            "customers": page_obj,
+            "page_obj": page_obj,
+            "elided_page_range": elided_page_range,
+            "page_item_label": "clientes",
             "filter_form": filter_form,
             "has_customers": has_customers,
         },

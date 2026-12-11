@@ -251,3 +251,33 @@ Prueba una restauración en un momento controlado antes de considerar válido el
 5. `docker compose -f docker-compose.prod.yml start web proxy`.
 
 No hay migraciones nuevas en esta capa. Las que aplica el paso 9 son las que ya trae el repositorio.
+
+## 18. Importación de productos
+
+El catálogo se puede cargar desde un Excel preparado (hoja `PRODUCTOS_AIDA`) con el comando `import_products`. No sustituye a SIIGO: solo registra productos en AIDA.
+
+Hace falta la imagen reconstruida con `openpyxl` (después de un `git pull` que traiga ese cambio: `docker compose -f docker-compose.prod.yml build`).
+
+1. Haga un backup de PostgreSQL antes de una importación masiva (sección 16).
+2. Copie el Excel a la VM. No lo deje en un recurso público.
+3. Ejecute primero un dry-run. El archivo no está en la imagen, así que móntelo al contenedor:
+
+```bash
+docker compose -f docker-compose.prod.yml run --rm \
+  -v /ruta/en/la/vm/FORMATO_AIDA_PRODUCCION_LIMPIO.xlsx:/tmp/productos.xlsx:ro \
+  web python manage.py import_products /tmp/productos.xlsx --dry-run
+```
+
+4. Revise el resumen. Continúe solo si `Errores: 0`.
+5. Ejecute la importación real (sin `--dry-run`). Por defecto crea productos nuevos y omite códigos que ya existen. Use `--update-existing` únicamente si quiere actualizar nombre, referencia, categoría, tipo, unidad y activo de códigos ya cargados. Nunca cambia el código de producto.
+
+```bash
+docker compose -f docker-compose.prod.yml run --rm \
+  -v /ruta/en/la/vm/FORMATO_AIDA_PRODUCCION_LIMPIO.xlsx:/tmp/productos.xlsx:ro \
+  web python manage.py import_products /tmp/productos.xlsx
+```
+
+6. Verifique los productos en AIDA (listado de productos o admin).
+7. Elimine el Excel de la VM si contiene información interna que no necesite permanecer.
+
+Si una fila es inválida, el comando no guarda ningún producto. Corrija el archivo y vuelva a ejecutar.
